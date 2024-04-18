@@ -7,8 +7,7 @@
  *
  * OmitNever<MyType>
  *
- *  ---
- * { a: string }
+ * // { a: string }
  */
 export type OmitNever<T> = Pick<
   T,
@@ -25,11 +24,30 @@ export type OmitNever<T> = Pick<
  *
  * Override<Type1, Type2>
  *
- *  ---
  * // {
- * //      a: string
- * //      b: boolean
- * //      c: string
+ * //   a: string
+ * //   b: boolean
+ * //   c: string
  * // }
  */
 export type Override<T, U> = Omit<T, keyof U> & U;
+
+/**
+ * @example
+ * type User = {
+ *   a: string;
+ *   b?: string;
+ *   c?: number;
+ * };
+ *
+ * Concrete<User>
+ *
+ * // {
+ * //   id: string;
+ * //   name: string;
+ * //   age: number;
+ * // }
+ */
+export type Concrete<Type> = {
+  [Property in keyof Type]-?: Type[Property];
+};
