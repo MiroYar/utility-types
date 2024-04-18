@@ -34,20 +34,40 @@ export type Override<T, U> = Omit<T, keyof U> & U;
 
 /**
  * @example
- * type User = {
+ * type Type = {
  *   a: string;
  *   b?: string;
  *   c?: number;
  * };
  *
- * Concrete<User>
+ * Concrete<Type>
  *
  * // {
- * //   id: string;
- * //   name: string;
- * //   age: number;
+ * //   a: string;
+ * //   b: string;
+ * //   c: number;
  * // }
  */
 export type Concrete<Type> = {
   [Property in keyof Type]-?: Type[Property];
+};
+
+/**
+ * @example
+ * type Type = {
+ *   a: string;
+ *   b?: string;
+ *   c?: number;
+ * };
+ *
+ * Inconcrete<Type>
+ *
+ * // {
+ * //   a?: string;
+ * //   b?: string;
+ * //   c?: number;
+ * // }
+ */
+export type Inconcrete<Type> = {
+  [Property in keyof Type]?: Type[Property];
 };
